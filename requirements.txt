@@ -1,6 +1,6 @@
 Django>=5.2.3
 gunicorn
-celery
+celery[redis]
 redis
 Pillow
 python-dotenv
@@ -11,3 +11,6 @@ numpy
 anthropic
 langchain
 langchain-text-splitters
+whitenoise[brotli]
+dj-database-url
+psycopg2-binary

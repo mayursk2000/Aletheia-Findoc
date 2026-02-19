@@ -1,0 +1,45 @@
+# Optional: Render Blueprint (Infrastructure as Code)
+# Use this if you prefer to define services via render.yaml instead of the dashboard.
+# Docs: https://render.com/docs/infrastructure-as-code
+#
+# To use: push this file, then in Render Dashboard go to Blueprints → New Blueprint Instance
+# and connect this repo. Then add REDIS_URL and ANTHROPIC_API_KEY in the dashboard for the web and worker services.
+
+databases:
+  - name: aletheia-db
+    plan: free
+    databaseName: aletheia
+    user: aletheia
+
+services:
+  - type: web
+    plan: free
+    name: aletheia
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn fundapp.wsgi:application"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aletheia-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      # Add REDIS_URL and ANTHROPIC_API_KEY in Render Dashboard → Environment after creating a Redis instance
+
+  - type: worker
+    plan: free
+    name: aletheia-celery
+    runtime: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "celery -A fundapp worker --loglevel=info"
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: aletheia-db
+          property: connectionString
+      - key: SECRET_KEY
+        sync: false  # Copy from web service or set manually
+      # Add REDIS_URL and ANTHROPIC_API_KEY in Render Dashboard
