@@ -1,0 +1,12 @@
+venv/
+.DS_Store
+.env
+*.pyc
+__pycache__/
+*.sqlite3
+*.db
+*.log
+dump.rdb
+pdfs/db.sqlite3
+# PDF uploads (large files; use Git LFS or store elsewhere)
+pdfs/

@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C \"C:\\Users\\mayur\\OneDrive\\Desktop\\Desktop\\Aletheia\" log --oneline)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

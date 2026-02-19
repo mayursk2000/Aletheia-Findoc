@@ -1,0 +1,1072 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>{{ fund.name }} Details</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&display=swap" rel="stylesheet">
+  <style>
+    .aletheia-header {
+      background: #1A9641;
+      padding: 16px 0 12px 0;
+      margin-bottom: 16px;
+    }
+
+    .aletheia-logo {
+      height: 46px;
+      background: transparent;
+      margin-right: 18px;
+      vertical-align: middle;
+    }
+
+    .btn-aletheia {
+      background: #1A9641 !important;
+      color: #fff !important;
+      border: none;
+    }
+
+    .btn-aletheia:hover {
+      background: #157031 !important;
+      color: #fff !important;
+    }
+
+    .btn-aletheia-outline {
+      background: #fff !important;
+      color: #1A9641 !important;
+      border: 2px solid #1A9641 !important;
+      font-weight: 600;
+    }
+
+    .btn-aletheia-outline:hover {
+      background: #1A9641 !important;
+      color: #fff !important;
+      border-color: #1A9641 !important;
+    }
+
+    .btn-aletheia-white {
+      background: #fff !important;
+      color: #1A9641 !important;
+      border: 1.5px solid #1A9641 !important;
+      font-weight: 600;
+      padding: 5px 12px !important;
+      border-radius: 5px !important;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      box-shadow: 0 2px 4px rgba(26, 150, 65, 0.1) !important;
+      font-size: 0.8125rem !important;
+      letter-spacing: 0.1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-aletheia-white::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-aletheia-white:hover::before {
+      left: 100%;
+    }
+
+    .btn-aletheia-white:hover {
+      background: #1A9641 !important;
+      color: #fff !important;
+      border-color: #1A9641 !important;
+      box-shadow: 0 4px 12px rgba(26, 150, 65, 0.25) !important;
+      transform: translateY(-1px);
+    }
+
+    .btn-aletheia-white:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px rgba(26, 150, 65, 0.2) !important;
+    }
+
+    .btn-aletheia-white:disabled {
+      background: #f8f9fa !important;
+      color: #adb5bd !important;
+      border-color: #dee2e6 !important;
+      cursor: not-allowed;
+      opacity: 0.7;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .btn-aletheia-white:disabled::before {
+      display: none;
+    }
+
+    /* Back to Comparison button styling - subtle link style */
+    .btn-back-comparison {
+      background: transparent !important;
+      color: #6b7280 !important;
+      border: none !important;
+      font-weight: 500;
+      padding: 4px 0 !important;
+      border-radius: 0 !important;
+      transition: all 0.2s ease !important;
+      box-shadow: none !important;
+      font-size: 0.875rem !important;
+      letter-spacing: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none !important;
+    }
+
+    .btn-back-comparison:hover {
+      background: transparent !important;
+      color: #1A9641 !important;
+      border: none !important;
+      box-shadow: none !important;
+      transform: translateX(-3px);
+      text-decoration: none !important;
+    }
+
+    .btn-back-comparison:active {
+      transform: translateX(-1px);
+    }
+
+    .btn-back-comparison i {
+      font-size: 0.9rem;
+    }
+
+    /* Pie charts + legends alignment */
+    .chart-block {
+      min-width: 270px;
+      margin-bottom: 24px;
+    }
+
+    .pie-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 230px;
+      width: 230px;
+    }
+
+    .custom-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      font-size: 0.87rem;
+      font-weight: 400;
+      color: #444;
+      background: transparent;
+      border-radius: 4px;
+      padding: 2px 6px 2px 0;
+      white-space: nowrap;
+    }
+
+    .legend-color {
+      width: 15px;
+      height: 6px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 5px;
+      margin-left: 1px;
+      flex-shrink: 0;
+    }
+
+    .main-navbar {
+      background: #fff;
+      border-bottom: 1px solid #f0f0f0;
+      padding: 0.15rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1020;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      margin-bottom: -5px;
+    }
+
+    .brand-logo {
+      height: 73px;
+    }
+
+    .nav-link-hover {
+      color: #17923e;
+      font-weight: 700;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .nav-link-hover:hover {
+      text-decoration: none;
+    }
+
+    .nav-link-hover:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #17923e;
+    }
+
+    table th:nth-child(2) {
+      width: 20% !important;
+      min-width: 180px !important;
+      white-space: nowrap !important;
+      max-width: none !important;
+    }
+
+    table th:nth-child(3) {
+      width: 15% !important;
+      min-width: 140px !important;
+      white-space: nowrap !important;
+      max-width: none !important;
+    }
+
+    table td:nth-child(2) {
+      width: 20% !important;
+      min-width: 180px !important;
+    }
+
+    table td:nth-child(3) {
+      width: 15% !important;
+      min-width: 140px !important;
+    }
+
+    /* ===========================
+   PDF-ONLY STYLES
+=========================== */
+
+    #pdf-layout {
+      font-family: "Inter", Arial, sans-serif;
+      color: #111;
+      width: 8.5in;
+      box-sizing: border-box;
+      font-weight: 400;
+    }
+
+    .pdf-page {
+      width: 8.5in;
+      min-height: 11in;
+      padding: 0.65in;
+      margin-top: -70px;
+      background: white;
+      box-sizing: border-box;
+    }
+
+    .pdf-header {
+      border-bottom: 2px solid #1A9641;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pdf-logo {
+      height: 60px;
+      margin-bottom: 12px;
+    }
+
+    .pdf-title {
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .pdf-sub {
+      font-size: 14px;
+      color: #1A9641;
+      font-weight: 600;
+    }
+
+    .pdf-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .pdf-card {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pdf-card-label {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .pdf-card-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1A9641;
+    }
+
+    .pdf-card-sub {
+      font-size: 11px;
+      color: #777;
+    }
+
+    .pdf-section {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .pdf-section h2 {
+      font-size: 18px;
+      font-weight: 700;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .pdf-row {
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      page-break-inside: avoid;
+    }
+
+    .pdf-row strong {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13px;
+      color: #111;
+    }
+
+    .pdf-row div {
+      font-weight: 400;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Clean page breaks */
+    .page-break {
+      page-break-before: always;
+    }
+
+    .pdf-charts {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0;
+      gap: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .pdf-chart-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+
+    .pdf-chart-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .pdf-pie-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 200px;
+      height: 200px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .pdf-pie-wrapper canvas {
+      display: block;
+      max-width: 100% !important;
+      max-height: 100% !important;
+    }
+
+    .pdf-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 10px;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .pdf-legend-item {
+      display: flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 400;
+      color: #444;
+    }
+
+    .pdf-legend-color {
+      width: 12px;
+      height: 5px;
+      border-radius: 2px;
+      display: inline-block;
+      margin-right: 5px;
+      flex-shrink: 0;
+    }
+
+  </style>
+</head>
+
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light main-navbar">
+    <div class="container-fluid d-flex align-items-center">
+      <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}" style="margin-left: 1.5rem;">
+        <img src="{% static 'img/aletheia-logo.png' %}" alt="Aletheia Logo" class="brand-logo">
+      </a>
+      <div class="d-flex align-items-center me-auto" style="margin-left: 0.5rem;">
+        <a class="nav-link-hover me-4" href="{% url 'home' %}#rias-section">For RIAs</a>
+        <a class="nav-link-hover me-4" href="{% url 'home' %}#managers-section">For Managers</a>
+      </div>
+      <div class="d-flex align-items-center" style="gap:22px; margin-right: 1.5rem;">
+        {% if user.is_authenticated %}
+        <a href="{% url 'dashboard' %}" class="nav-link-hover">Dashboard</a>
+        <i class="bi bi-bell fs-5"></i>
+        <a href="{% url 'settings' %}" class="text-dark"><i class="bi bi-gear fs-5"></i></a>
+        <div class="dropdown">
+          <button class="btn btn-link text-dark text-decoration-none p-0 d-flex align-items-center" type="button"
+            id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false" style="font-weight:500;">
+            <i class="bi bi-person-circle me-1"></i>{{ user.username }}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li>
+              <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="dropdown-item">
+                  <i class="bi bi-box-arrow-right me-2"></i>Logout
+                </button>
+              </form>
+            </li>
+          </ul>
+        </div>
+        {% else %}
+        <a href="{% url 'login' %}" class="nav-link-hover">Sign In</a>
+        <span class="text-muted" style="margin: 0 8px;">|</span>
+        <a href="{% url 'login' %}" class="nav-link-hover">Create Account</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-2" id="fund-details-content">
+    <div class="mb-2">
+      <a href="{% url 'fund_summary_table' %}" class="btn-back-comparison mb-2 d-inline-block">
+        <i class="bi bi-arrow-left"></i> Back to Comparison
+      </a>
+    </div>
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h1 class="fw-bold mb-0">{{ fund.name }}</h1>
+      <div class="d-flex gap-2">
+        <button id="reExtractBtn" class="btn btn-aletheia-white" {% if not pdf_upload_id %}disabled{% endif %}>
+          <i class="bi bi-arrow-clockwise me-1"></i> Re-extract
+        </button>
+        <button id="deleteBtn" class="btn btn-aletheia-white">
+          <i class="bi bi-trash me-1"></i> Delete Fund
+        </button>
+        <button id="downloadBtn" class="btn btn-aletheia-white">
+          <i class="bi bi-download me-1"></i> Download Info
+        </button>
+      </div>
+    </div>
+    <div class="mb-2 d-flex align-items-center">
+      {% if fund.sponsor %}
+      <span class="badge px-3 py-2 fs-6 me-3"
+        style="background:#17923e; color:#fff; font-weight:600; border-radius:14px;">
+        {{ fund.sponsor }}
+      </span>
+      {% elif extracted.Sponsor %}
+      <span class="badge px-3 py-2 fs-6 me-3"
+        style="background:#17923e; color:#fff; font-weight:600; border-radius:14px;">
+        {{ extracted.Sponsor }}
+      </span>
+      {% endif %}
+    </div>
+
+    {% if extracted.Primary_Focus %}
+    <div class="mb-3">
+      <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">{{ extracted.Primary_Focus }}</span>
+    </div>
+    {% elif extracted.Sector %}
+    <div class="mb-3">
+      <span class="badge bg-success-subtle text-success fs-6 px-3 py-2">{{ extracted.Sector }}</span>
+    </div>
+    {% endif %}
+    <hr>
+
+    <div class="row mb-4">
+      {% for card in cards %}
+      <div class="col-md-3 mb-3">
+        <div class="card border-0 shadow-sm text-center">
+          <div class="card-body">
+            <h6 class="card-title text-secondary mb-1">{{ card.label }}</h6>
+            <div class="fw-bold fs-3" style="color: #17923e;">{{ card.value }}</div>
+            <div class="small text-muted">{{ card.sub }}</div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="row mb-4 justify-content-center">
+      {% if sector_labels_json and sector_data_json %}
+      <div class="col-md-5 d-flex flex-column align-items-center chart-block">
+        <h5 class="mb-2">Sector Allocation</h5>
+        <div class="pie-wrapper">
+          <canvas id="sectorPie" width="220" height="220"></canvas>
+        </div>
+        <div class="custom-legend" id="sector-legend"></div>
+      </div>
+      {% endif %}
+      {% if asset_labels_json and asset_data_json %}
+      <div class="col-md-5 d-flex flex-column align-items-center chart-block">
+        <h5 class="mb-2">Asset Allocation</h5>
+        <div class="pie-wrapper">
+          <canvas id="assetPie" width="220" height="220"></canvas>
+        </div>
+        <div class="custom-legend" id="asset-legend"></div>
+      </div>
+      {% endif %}
+    </div>
+
+    {% if extracted.Investment_Strategy %}
+    <h4 class="mt-4"><i class="bi bi-bullseye"></i> Investment Strategy</h4>
+    <p>{{ extracted.Investment_Strategy|linebreaksbr }}</p>
+    {% endif %}
+
+    {% if extra_fields %}
+    <div class="card shadow-sm mb-4" style="border-radius:18px;">
+      <div class="card-body px-4 py-4">
+        <h3 class="fw-bold mb-4"
+          style="font-family:'Inter',sans-serif;font-size:2.0rem;display:flex;align-items:center;">
+          <i class="bi bi-file-earmark-text me-3" style="font-size:1.5rem;"></i>
+          Fund Details
+        </h3>
+        <div class="row">
+          {% for k, v in extra_fields %}
+          {% if k != "Sector Allocation" and k != "Asset Allocation" %}
+          <div class="col-md-6 mb-3">
+            <div style="font-size:1.1rem; font-weight:600; margin-bottom:0.2rem; color:#20232b;">{{ k }}</div>
+            <div style="font-size:1rem; color:#5b6677;">
+              {{ v|linebreaksbr }}
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div id="pdf-layout" style="display:none;">
+    <div class="pdf-page">
+
+      <div class="pdf-header">
+        <img src="{% static 'img/aletheia-logo.png' %}" class="pdf-logo">
+        <h1 class="pdf-title">{{ fund.name }}</h1>
+        <div class="pdf-sub">{{ fund.sponsor }}</div>
+      </div>
+
+      <div class="pdf-cards">
+        {% for card in cards %}
+        <div class="pdf-card">
+          <div class="pdf-card-label">{{ card.label }}</div>
+          <div class="pdf-card-value">{{ card.value }}</div>
+          <div class="pdf-card-sub">{{ card.sub }}</div>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if sector_labels_json and sector_data_json or asset_labels_json and asset_data_json %}
+      <div class="pdf-section">
+        <div class="pdf-charts">
+          {% if sector_labels_json and sector_data_json %}
+          <div class="pdf-chart-container">
+            <div class="pdf-chart-title">Sector Allocation</div>
+            <div class="pdf-pie-wrapper">
+              <canvas id="pdf-sectorPie" width="200" height="200"></canvas>
+            </div>
+            <div class="pdf-legend" id="pdf-sector-legend"></div>
+          </div>
+          {% endif %}
+          {% if asset_labels_json and asset_data_json %}
+          <div class="pdf-chart-container">
+            <div class="pdf-chart-title">Asset Allocation</div>
+            <div class="pdf-pie-wrapper">
+              <canvas id="pdf-assetPie" width="200" height="200"></canvas>
+            </div>
+            <div class="pdf-legend" id="pdf-asset-legend"></div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      <p style="text-align: left; color: #666; font-size: 13px; margin-top: 60px; margin-bottom: 16px;">See Fund Details on the next page.</p>
+      {% endif %}
+
+      {% if extracted.Investment_Strategy %}
+      <div class="pdf-section">
+        <h2>Investment Strategy</h2>
+        <p style="font-weight: 400; line-height: 1.6; margin: 0;">{{ extracted.Investment_Strategy | linebreaksbr }}</p>
+      </div>
+      {% endif %}
+
+      {% if extra_fields %}
+      <div class="pdf-section page-break">
+        <h2>Fund Details</h2>
+        {% for k, v in extra_fields %}
+        <div class="pdf-row">
+          <strong>{{ k }}</strong>
+          <div style="font-weight: 400;">{{ v|linebreaksbr }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- Chart.js and html2pdf -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    const greenShades = [
+      "#1A9641", "#2ECC40", "#66BB6A", "#A5D6A7", "#B9F6CA", "#43A047", "#388E3C"
+    ];
+
+    (function () {
+      // Sector Allocation Pie Chart + Custom Legend
+      {% if sector_labels_json and sector_data_json %}
+      const sectorData = {{ sector_data_json|safe }};
+      const sectorLabels = {{ sector_labels_json|safe }};
+      const sectorTotal = sectorData.reduce((a, b) => a + b, 0);
+
+      new Chart(document.getElementById('sectorPie'), {
+        type: 'pie',
+        data: {
+          labels: sectorLabels,
+          datasets: [{
+            data: sectorData,
+            backgroundColor: greenShades,
+            borderWidth: 2,
+            borderColor: "#fff"
+          }]
+        },
+        options: {
+          responsive: false,
+          maintainAspectRatio: false,
+          layout: { padding: 0 },
+          radius: '99%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  let label = context.chart.data.labels[context.dataIndex] || '';
+                  let value = context.parsed || '';
+                  let pct = sectorTotal ? ((value * 100 / sectorTotal).toFixed(1) + '%') : '';
+                  return `${label}: ${pct}`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Compact horizontal legend
+      const sectorLegend = document.getElementById('sector-legend');
+      sectorLabels.forEach(function (label, idx) {
+        const value = sectorData[idx];
+        const percent = sectorTotal ? ((value * 100 / sectorTotal).toFixed(1)) : '0.0';
+        let cleanLabel = label.replace(/:.*%/, '').trim();
+        const legendDiv = document.createElement('div');
+        legendDiv.className = 'legend-item';
+        legendDiv.innerHTML = `<span class="legend-color" style="background:${greenShades[idx % greenShades.length]}"></span><span>${cleanLabel}: ${percent}%</span>`;
+        sectorLegend.appendChild(legendDiv);
+      });
+    {% endif %}
+
+      // Asset Allocation Pie Chart + Custom Legend
+      {% if asset_labels_json and asset_data_json %}
+      const assetData = {{ asset_data_json|safe }};
+      const assetLabels = {{ asset_labels_json|safe }};
+      const assetTotal = assetData.reduce((a, b) => a + b, 0);
+
+      new Chart(document.getElementById('assetPie'), {
+        type: 'pie',
+        data: {
+          labels: assetLabels,
+          datasets: [{
+            data: assetData,
+            backgroundColor: greenShades,
+            borderWidth: 2,
+            borderColor: "#fff"
+          }]
+        },
+        options: {
+          responsive: false,
+          maintainAspectRatio: false,
+          layout: { padding: 0 },
+          radius: '99%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  let label = context.chart.data.labels[context.dataIndex] || '';
+                  let value = context.parsed || '';
+                  let pct = assetTotal ? ((value * 100 / assetTotal).toFixed(1) + '%') : '';
+                  return `${label}: ${pct}`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Compact horizontal legend
+      const assetLegend = document.getElementById('asset-legend');
+      assetLabels.forEach(function (label, idx) {
+        const value = assetData[idx];
+        const percent = assetTotal ? ((value * 100 / assetTotal).toFixed(1)) : '0.0';
+        let cleanLabel = label.replace(/:.*%/, '').trim();
+        const legendDiv = document.createElement('div');
+        legendDiv.className = 'legend-item';
+        legendDiv.innerHTML = `<span class="legend-color" style="background:${greenShades[idx % greenShades.length]}"></span><span>${cleanLabel}: ${percent}%</span>`;
+        assetLegend.appendChild(legendDiv);
+      });
+    {% endif %}
+}) ();
+
+    // Helper function to get CSRF token
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          const cookie = cookies[i].trim();
+          if (cookie.substring(0, name.length + 1) === (name + '=')) {
+            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+            break;
+          }
+        }
+      }
+      return cookieValue;
+    }
+
+    // Function to render PDF charts
+    function renderPDFCharts() {
+      return new Promise((resolve) => {
+        {% if sector_labels_json and sector_data_json %}
+        const pdfSectorData = {{ sector_data_json|safe }};
+        const pdfSectorLabels = {{ sector_labels_json|safe }};
+        const pdfSectorTotal = pdfSectorData.reduce((a, b) => a + b, 0);
+
+        const sectorChart = new Chart(document.getElementById('pdf-sectorPie'), {
+          type: 'pie',
+          data: {
+            labels: pdfSectorLabels,
+            datasets: [{
+              data: pdfSectorData,
+              backgroundColor: greenShades,
+              borderWidth: 0,  // Changed from 2 to 0
+              borderColor: "transparent"  // Changed from "#fff" to "transparent"
+            }]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            layout: { padding: 0 },
+            radius: '100%',  // Changed from '99%' to '100%'
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            }
+          }
+        });
+        // ... legend code ...
+        {% endif %}
+
+        {% if asset_labels_json and asset_data_json %}
+        const pdfAssetData = {{ asset_data_json|safe }};
+        const pdfAssetLabels = {{ asset_labels_json|safe }};
+        const pdfAssetTotal = pdfAssetData.reduce((a, b) => a + b, 0);
+
+        const assetChart = new Chart(document.getElementById('pdf-assetPie'), {
+          type: 'pie',
+          data: {
+            labels: pdfAssetLabels,
+            datasets: [{
+              data: pdfAssetData,
+              backgroundColor: greenShades,
+              borderWidth: 0,  // Changed from 2 to 0
+              borderColor: "transparent"  // Changed from "#fff" to "transparent"
+            }]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            layout: { padding: 0 },
+            radius: '100%',  // Changed from '99%' to '100%'
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            }
+          }
+        });
+        // ... legend code ...
+        {% endif %}
+
+        setTimeout(() => {
+          resolve();
+        }, 500);
+      });
+    }
+    function renderPDFCharts() {
+      return new Promise((resolve) => {
+        {% if sector_labels_json and sector_data_json %}
+        const pdfSectorData = {{ sector_data_json|safe }};
+        const pdfSectorLabels = {{ sector_labels_json|safe }};
+        const pdfSectorTotal = pdfSectorData.reduce((a, b) => a + b, 0);
+
+        const sectorChart = new Chart(document.getElementById('pdf-sectorPie'), {
+          type: 'pie',
+          data: {
+            labels: pdfSectorLabels,
+            datasets: [{
+              data: pdfSectorData,
+              backgroundColor: greenShades,
+              borderWidth: 2,
+              borderColor: "#fff"
+            }]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            layout: { padding: 0 },
+            radius: '99%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            }
+          }
+        });
+
+        const pdfSectorLegend = document.getElementById('pdf-sector-legend');
+        pdfSectorLabels.forEach(function (label, idx) {
+          const value = pdfSectorData[idx];
+          const percent = pdfSectorTotal ? ((value * 100 / pdfSectorTotal).toFixed(1)) : '0.0';
+          let cleanLabel = label.replace(/:.*%/, '').trim();
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'pdf-legend-item';
+          legendDiv.innerHTML = `<span class="pdf-legend-color" style="background:${greenShades[idx % greenShades.length]}"></span><span>${cleanLabel}: ${percent}%</span>`;
+          pdfSectorLegend.appendChild(legendDiv);
+        });
+        {% endif %}
+
+        {% if asset_labels_json and asset_data_json %}
+        const pdfAssetData = {{ asset_data_json|safe }};
+        const pdfAssetLabels = {{ asset_labels_json|safe }};
+        const pdfAssetTotal = pdfAssetData.reduce((a, b) => a + b, 0);
+
+        const assetChart = new Chart(document.getElementById('pdf-assetPie'), {
+          type: 'pie',
+          data: {
+            labels: pdfAssetLabels,
+            datasets: [{
+              data: pdfAssetData,
+              backgroundColor: greenShades,
+              borderWidth: 2,
+              borderColor: "#fff"
+            }]
+          },
+          options: {
+            responsive: false,
+            maintainAspectRatio: false,
+            layout: { padding: 0 },
+            radius: '99%',
+            plugins: {
+              legend: { display: false },
+              tooltip: { enabled: false }
+            }
+          }
+        });
+
+        const pdfAssetLegend = document.getElementById('pdf-asset-legend');
+        pdfAssetLabels.forEach(function (label, idx) {
+          const value = pdfAssetData[idx];
+          const percent = pdfAssetTotal ? ((value * 100 / pdfAssetTotal).toFixed(1)) : '0.0';
+          let cleanLabel = label.replace(/:.*%/, '').trim();
+          const legendDiv = document.createElement('div');
+          legendDiv.className = 'pdf-legend-item';
+          legendDiv.innerHTML = `<span class="pdf-legend-color" style="background:${greenShades[idx % greenShades.length]}"></span><span>${cleanLabel}: ${percent}%</span>`;
+          pdfAssetLegend.appendChild(legendDiv);
+        });
+        {% endif %}
+
+        // Wait for charts to render
+        setTimeout(() => {
+          resolve();
+        }, 500);
+      });
+    }
+
+    // Download button functionality
+    document.getElementById('downloadBtn').addEventListener('click', async function () {
+      const element = document.getElementById('pdf-layout');
+      const downloadBtn = document.getElementById('downloadBtn');
+      
+      // Disable button during generation
+      downloadBtn.disabled = true;
+      downloadBtn.innerHTML = '<i class="bi bi-download me-1"></i> Generating PDF...';
+
+      element.style.display = 'block';
+      
+      // Ensure element is visible and rendered
+      await new Promise(resolve => setTimeout(resolve, 100));
+
+      // Render PDF charts and wait for them to be ready
+      await renderPDFCharts();
+
+      // Additional wait to ensure everything is rendered
+      await new Promise(resolve => setTimeout(resolve, 200));
+
+      html2pdf()
+        .from(element)
+        .set({
+          margin: [0.75, 0, 0, 0],
+          filename: '{{ fund.name|slugify }}-details.pdf',
+          html2canvas: { 
+            scale: 2, 
+            useCORS: true,
+            logging: false,
+            backgroundColor: null,
+          },
+          jsPDF: { 
+            unit: 'in', 
+            format: 'letter', 
+            orientation: 'portrait'
+          }
+        })
+        .save()
+        .then(() => {
+          element.style.display = 'none';
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = '<i class="bi bi-download me-1"></i> Download Info';
+        })
+        .catch((error) => {
+          console.error('PDF generation error:', error);
+          alert('Error generating PDF. Please try again.');
+          element.style.display = 'none';
+          downloadBtn.disabled = false;
+          downloadBtn.innerHTML = '<i class="bi bi-download me-1"></i> Download Info';
+        });
+    });
+
+    // Re-extract button functionality
+    const reExtractBtn = document.getElementById('reExtractBtn');
+    if (reExtractBtn && !reExtractBtn.disabled) {
+      reExtractBtn.addEventListener('click', function () {
+        if (!confirm('This will re-run extraction on the PDF. Continue?')) return;
+
+        reExtractBtn.disabled = true;
+        reExtractBtn.textContent = 'Processing...';
+
+        fetch(`{% url 're_extract_fund' fund.id %}`, {
+          method: 'POST',
+          headers: {
+            'X-CSRFToken': getCookie('csrftoken'),
+            'Content-Type': 'application/json',
+          },
+        })
+          .then(response => {
+            if (!response.ok) {
+              return response.json().then(data => {
+                throw new Error(data.error || 'Server error');
+              });
+            }
+            return response.json();
+          })
+          .then(data => {
+            if (data.task_id) {
+              alert('Re-extraction started! Redirecting to progress page...');
+              // Redirect to progress page with task_id and fund_id
+              const fundId = {{ fund.id }};
+              window.location.href = `/funds/progress/${data.task_id}/?fund_id=${fundId}`;
+            } else {
+              alert('Error: ' + (data.error || 'Unknown error'));
+              reExtractBtn.disabled = false;
+              reExtractBtn.textContent = 'Re-extract';
+            }
+          })
+          .catch(error => {
+            console.error('Error:', error);
+            alert('Error starting re-extraction');
+            reExtractBtn.disabled = false;
+            reExtractBtn.textContent = 'Re-extract';
+          });
+      });
+    }
+
+    // Delete button functionality
+    document.getElementById('deleteBtn').addEventListener('click', function () {
+      if (!confirm('Are you sure you want to delete this fund? This action cannot be undone.')) return;
+
+      const deleteBtn = document.getElementById('deleteBtn');
+      deleteBtn.disabled = true;
+      deleteBtn.textContent = 'Deleting...';
+
+      fetch(`{% url 'delete_fund' fund.id %}`, {
+        method: 'POST',
+        headers: {
+          'X-CSRFToken': getCookie('csrftoken'),
+          'Content-Type': 'application/json',
+        },
+      })
+        .then(response => response.json())
+        .then(data => {
+          if (data.message) {
+            alert(data.message);
+            window.location.href = '/funds/results/';
+          } else {
+            alert('Error: ' + (data.error || 'Unknown error'));
+            deleteBtn.disabled = false;
+            deleteBtn.innerHTML = '<i class="bi bi-trash me-1"></i> Delete Fund';
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          alert('Error deleting fund');
+          deleteBtn.disabled = false;
+          deleteBtn.innerHTML = '<i class="bi bi-trash me-1"></i> Delete Fund';
+        });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+Django>=5.2.3
+gunicorn
+celery
+redis
+Pillow
+python-dotenv
+PyMuPDF
+sentence-transformers
+faiss-cpu
+numpy
+anthropic
+langchain
+langchain-text-splitters
